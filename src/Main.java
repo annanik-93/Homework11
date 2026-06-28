@@ -1,4 +1,4 @@
-import java.time.LocalDate; //импорт для динамического расчета текущего года
+import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
@@ -10,7 +10,13 @@ public class Main {
         System.out.println("\nЗадание 2");
         int osType = 0; // 0 — iOS, 1 — Android
         int clientDeviceYear = 2015;
-        suggestApplicationVersion(osType, clientDeviceYear);//вызываем метод suggestApplicationVersion(0, 2015);
+
+        //оборачиваем вызов в try-catch для безопасной обработки unchecked исключения
+        try {
+            suggestApplicationVersion(osType, clientDeviceYear);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка в задаче 2: " + e.getMessage());
+        }
 
         System.out.println("\nЗадание 3");
         int deliveryDistance = 95;
@@ -27,7 +33,7 @@ public class Main {
     }
 
     /**
-     Задание 1- високосность
+     * Задание 1- високосность
      */
     public static void checkLeapYear(int yearNumber) {
         //високосный, если делится на 400 !или! (делится на 4 И НЕ делится на 100)
@@ -39,11 +45,19 @@ public class Main {
     }
 
     /**
-     Задание 2 - мобильное приложение
+     * Задание 2 - мобильное приложение (с исключением и валидацией данных)
      */
     public static void suggestApplicationVersion(int os, int deviceYear) {
-        // Динамически получаем текущий год с компьютера
+        //получаем текущий год с компьютера
         int currentYear = LocalDate.now().getYear();
+        //LocalDate.now()-встроенный класс в Java (из пакета java.time), созданный для работы с датами, now()-метод
+
+        if (os != 0 && os != 1) {
+            throw new IllegalArgumentException("Некорректный тип ОС (допустимы только 0 или 1)");
+        }
+        if (deviceYear < 1970 || deviceYear > currentYear + 1) {
+            throw new IllegalArgumentException("Некорректный год выпуска устройства");
+        }
 
         if (os == 0 && deviceYear < currentYear) {
             System.out.println("Установите облегченную версию приложения для iOS по ссылке");
@@ -59,7 +73,7 @@ public class Main {
     }
 
     /**
-     Задание 3: расчет дней доставки банковской карты
+     * Задание 3: расчет дней доставки банковской карты
      */
     public static int calculateDeliveryDays(int distance) {
         if (distance > 100) {
